@@ -65,7 +65,7 @@ Check 'winget pin keeps Node on 24.*' {
   $l = winget pin list --disable-interactivity | Select-String 'OpenJS\.NodeJS\.LTS' | Select-Object -First 1
   [bool]$l -and ($l.Line -match '\s24\.\*(\s|$)')
 }
-Check 'npm allow-scripts lists opencode-ai'  { (npm config get allow-scripts) -match 'opencode-ai' }
+Check 'npm allow-scripts lists @opencode/cli'  { (npm config get allow-scripts) -match '@opencode/cli' }
 
 # --- shell + terminal wiring
 $prof = & pwsh -NoProfile -Command '$PROFILE'

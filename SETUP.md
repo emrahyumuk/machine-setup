@@ -429,7 +429,10 @@ currently running (their lock regenerates on their next clean restart).
 - TRAP (root cause found 2026-08-06): npm's `allowScripts` policy BLOCKS
   postinstall scripts of npm-installed CLIs — the tool then dies with
   "native binary not installed" on every invocation. Permanent fix:
-  `npm config set allow-scripts=opencode-ai,protobufjs,re2 --location=user`.
+  `npm config set allow-scripts=@opencode/cli,opencode-ai,protobufjs,re2 --location=user`.
+  The list holds package NAMES: when a CLI is renamed (opencode-ai → @opencode/cli,
+  2026-12) add the new name, or every `npm update -g` reinstalls it without its
+  postinstall ("postinstall script was not run").
   (claude-code was the original victim and had a self-heal step in `upall`;
   both retired 2026-08-17 when it moved to the native installer.)
 - Fedora RELEASE upgrades (44→45) are a separate twice-yearly event: wait
@@ -913,7 +916,7 @@ comments recorded, nothing more.
   sources it) and `nvm alias default system`, so nvm never shadows the brew
   node; pnpm from brew. `npm -g` lands under `/opt/homebrew` — visible to
   non-interactive shells through `.zshenv`, unlike an nvm-managed global.
-- codex + opencode-ai via `npm -g`; agy via its official installer
+- codex + @opencode/cli (was opencode-ai) via `npm -g`; agy via its official installer
   (`curl -fsSL https://antigravity.google/cli/install.sh | bash` —
   checksum-verified, `~/.local/bin/agy`, self-updates).
   TRAP: agy's installer APPENDS `export PATH="$HOME/.local/bin:$PATH"` to
@@ -924,7 +927,7 @@ comments recorded, nothing more.
   npm 11+ (node 24). Under node@22's npm 10 the same command fails with
   "`allow-scripts` is not a valid npm option" and postinstalls just run —
   so the setting is needed exactly when the Node line ships npm 11.
-  `npm config set allow-scripts=opencode-ai,protobufjs,re2 --location=user`.
+  `npm config set allow-scripts=@opencode/cli,opencode-ai,protobufjs,re2 --location=user`.
   VERIFY: `node --version` → v24.*; `npm config get allow-scripts` lists
   opencode-ai; `codex --version`, `opencode --version`, `agy --version` answer.
 

@@ -132,7 +132,7 @@ Wired together in `dotfiles/zshrc`:
   in late October 2026 — move system + NVM default (and the Mac's brew formula) together a
   few weeks later, once pinned projects build on it. pnpm via PNPM_HOME.
   VERIFY: `/usr/bin/node -v` and `cat ~/.nvm/alias/default` → both 24.x.
-- AI agent CLIs: codex, opencode-ai (npm), agy (`~/.local/bin`); claude-code is the native installer (see CLI stack).
+- AI agent CLIs: codex, @opencode/cli (npm; was opencode-ai), agy (`~/.local/bin`); claude-code is the native installer (see CLI stack).
 - Rust: rustup-managed; global cargo config only sets mold.
 
 ## GNOME extensions

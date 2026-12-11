@@ -97,8 +97,8 @@ fi
 
 echo "== agent CLIs =="
 # npm 11 blocks postinstall scripts unless allowed (SETUP.md §2 TRAP)
-npm config set allow-scripts=opencode-ai,protobufjs,re2 --location=user
-npm i -g @openai/codex opencode-ai
+npm config set allow-scripts=@opencode/cli,opencode-ai,protobufjs,re2 --location=user
+npm i -g @openai/codex @opencode/cli
 [ -x ~/.local/bin/claude ] || curl -fsSL https://claude.ai/install.sh | bash
 if [ ! -x ~/.local/bin/agy ]; then
   # agy's installer appends a redundant PATH line to .zshrc AND .zprofile —
