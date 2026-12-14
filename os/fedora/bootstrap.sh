@@ -91,6 +91,9 @@ else
   fi
   [ -f /etc/snapper/configs/root ] || sudo snapper -c root create-config /
   sudo install -Dm644 $OSD/assets/snapper.actions /etc/dnf/libdnf5-plugins/actions.d/snapper.actions
+  # NUMBER_LIMIT prunes only when the cleanup timer runs; the package leaves it
+  # disabled (2026-12: 175 snapshots, ~165 GB pinned, ENOSPC). See SETUP.md.
+  sudo systemctl enable --now snapper-cleanup.timer
 fi
 
 echo "== mpv: config + default video/stream handler =="

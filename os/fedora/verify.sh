@@ -63,6 +63,7 @@ systemctl is-active earlyoom >/dev/null 2>&1 && grep -q -- '-m 10,5 -s 10,5' /et
 [ "$(asuser gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null)" = "''" ] && ok "shell theme empty (stock)" || skipc "user-theme name not '' or schema absent — check SETUP theming trap"
 ar=$(asuser pw-metadata -n settings 2>/dev/null | grep -o "allowed-rates. value:'[^']*'" | sed "s/.*value://"); case "$ar" in ""|"'[ 48000 ]'") ok "pipewire rates: fixed 48 kHz (default)";; *) bad "pipewire allowed-rates $ar (SETUP: keep the fixed-48k default)";; esac
 rpm -q libdnf5-plugin-actions >/dev/null 2>&1 && [ -f /etc/dnf/libdnf5-plugins/actions.d/snapper.actions ] && ok "dnf5 actions plugin + snapper hook" || bad "snapper hook" "libdnf5-plugin-actions + actions.d/snapper.actions"
+systemctl is-enabled snapper-cleanup.timer >/dev/null 2>&1 && ok "snapper-cleanup.timer (prunes to NUMBER_LIMIT)" || bad "snapper-cleanup.timer disabled — snapshots pile up until ENOSPC (2026-12: ~165 GB)" "sudo systemctl enable --now snapper-cleanup.timer"
 rpm -q python3-dnf-plugin-snapper >/dev/null 2>&1 && bad "python3-dnf-plugin-snapper installed (dnf4-only, inert)" || ok "no dnf4 snapper plugin"
 if [ $root = 1 ]; then
   snapper list 2>/dev/null | grep -q ' pre ' && snapper list | grep -q ' post ' && ok "snapper: pre/post pairs exist" || bad "snapper has no pre/post pairs — hook not firing (check /var/log/snapper.log, errno 26 = swapfile in /)"

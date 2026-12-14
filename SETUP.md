@@ -455,7 +455,15 @@ currently running (their lock regenerates on their next clean restart).
   `os/fedora/assets/snapper.actions` → `/etc/dnf/libdnf5-plugins/actions.d/snapper.actions`
   (bootstrap installs it). Result: every dnf transaction on the host gets a
   `pre`/`post` pair described by the dnf command line, tagged cleanup
-  `number`, pruned by `NUMBER_LIMIT=10` in `/etc/snapper/configs/root`.
+  `number`, pruned by `NUMBER_LIMIT=10` in `/etc/snapper/configs/root`
+  — but ONLY when `snapper-cleanup.timer` runs, and the package does not
+  enable it (bootstrap does). TRAP (2026-12-14): it sat disabled, so 175
+  snapshots piled up for months and pinned ~165 GB of data plus ~12 GB of
+  metadata. The disk hit ENOSPC with df still showing 32 GB free (metadata
+  had no unallocated chunk left to grow into; `btrfs balance` itself
+  failed). Recovery: `sudo snapper -c root delete --sync 1-<old>`, then
+  `sudo btrfs balance start -dusage=0 /`, then `-dusage=5`, then
+  `-dusage=15`. This freed 168 GB and cut metadata from 17.9 to 5.8 GB.
   WHY this shape: the obvious package, `python3-dnf-plugin-snapper`, is a
   DNF4 plugin — Fedora 44 runs dnf5, which never loads it. It sat installed
   here from 2026-07-22 to 08-20 producing exactly zero snapshots across 90
